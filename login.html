@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#DF6B33',
+                        'bg-main': '#090A14',
+                        surface: '#1A1B26',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter:   ['Inter',   'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #090A14; }
+
+        /* ── Card ── */
+        .glass-card {
+            background: rgba(26, 27, 38, 0.92);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(55, 65, 81, 0.55);
+        }
+
+        /* ── Inputs ── */
+        .input-field {
+            background-color: rgba(31, 41, 55, 0.55);
+            border: 1px solid #374151;
+            color: #ffffff;
+            width: 100%;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .input-field::placeholder { color: #6B7280; }
+        .input-field:focus {
+            outline: none;
+            border-color: #DF6B33;
+            box-shadow: 0 0 0 1px #DF6B33;
+        }
+        .input-left  { padding-left:  2.5rem; }
+        .input-right { padding-right: 2.75rem; }
+
+        /* ── CTA Button ── */
+        .cta-btn {
+            width: 100%;
+            background-color: #DF6B33;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: filter 0.2s, box-shadow 0.2s, transform 0.1s;
+        }
+        .cta-btn:hover {
+            filter: brightness(1.13);
+            box-shadow: 0 6px 24px rgba(223, 107, 51, 0.45);
+        }
+        .cta-btn:active { transform: scale(0.97); }
+
+        /* ── Social Buttons ── */
+        .social-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0.625rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #374151;
+            background-color: #1F2937;
+            color: #ffffff;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .social-btn:hover  { background-color: #374151; }
+        .social-btn:active { transform: scale(0.97); }
+
+        /* ── Password toggle ── */
+        .eye-btn {
+            position: absolute;
+            top: 0; bottom: 0; right: 0;
+            display: flex;
+            align-items: center;
+            padding-right: 0.75rem;
+            color: #9CA3AF;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .eye-btn:hover { color: #DF6B33; }
+
+        /* ── Icon inside input ── */
+        .input-icon {
+            position: absolute;
+            top: 0; bottom: 0; left: 0;
+            display: flex;
+            align-items: center;
+            padding-left: 0.75rem;
+            pointer-events: none;
+            color: #9CA3AF;
+        }
+
+        /* ── Divider text backdrop ── */
+        .divider-text {
+            padding: 0 0.75rem;
+            font-size: 0.75rem;
+            color: #9CA3AF;
+            background: rgba(26, 27, 38, 0.95);
+            white-space: nowrap;
+        }
+
+        /* ── Logo icon ── */
+        .logo-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #DF6B33 0%, #b5501f 100%);
+            box-shadow: 0 4px 20px rgba(223, 107, 51, 0.4);
+            margin-bottom: 1rem;
+        }
+
+        /* ── Utility ── */
+        .hidden { display: none !important; }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+
+    <!-- Background glow accents -->
+    <div class="fixed inset-0 pointer-events-none" aria-hidden="true">
+        <div class="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full"
+             style="background: radial-gradient(circle, rgba(223,107,51,0.14) 0%, transparent 70%);"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full"
+             style="background: radial-gradient(circle, rgba(223,107,51,0.04) 0%, transparent 65%);"></div>
+        <div class="absolute -bottom-56 -left-56 w-[600px] h-[600px] rounded-full"
+             style="background: radial-gradient(circle, rgba(223,107,51,0.08) 0%, transparent 70%);"></div>
+    </div>
+
+    <!-- ══════════════════════ CARD ══════════════════════ -->
+    <div class="glass-card w-full max-w-md rounded-2xl p-6 md:p-8 relative z-10 shadow-2xl">
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="logo-wrap mx-auto">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                     stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M12 2 2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-bold text-white tracking-tight"
+                style="font-family:'Poppins',sans-serif;">Đăng nhập</h1>
+            <p class="text-sm mt-1.5" style="color:#9CA3AF;">
+                Chào mừng trở lại! Vui lòng đăng nhập.
+            </p>
+        </div>
+
+        <!-- Form -->
+        <form onsubmit="return false;" class="space-y-5" novalidate>
+
+            <!-- Email -->
+            <div>
+                <label for="emailInput"
+                       class="block text-sm font-medium text-white mb-1.5">Email</label>
+                <div class="relative">
+                    <div class="input-icon">
+                        <i data-lucide="mail" style="width:16px;height:16px;"></i>
+                    </div>
+                    <input id="emailInput"
+                           type="email"
+                           autocomplete="email"
+                           placeholder="nhap.email@vi-du.com"
+                           class="input-field input-left">
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label for="passwordInput"
+                       class="block text-sm font-medium text-white mb-1.5">Mật khẩu</label>
+                <div class="relative">
+                    <div class="input-icon">
+                        <i data-lucide="lock" style="width:16px;height:16px;"></i>
+                    </div>
+                    <input id="passwordInput"
+                           type="password"
+                           autocomplete="current-password"
+                           placeholder="••••••••"
+                           class="input-field input-left input-right"
+                           aria-describedby="togglePassword">
+                    <button type="button"
+                            id="togglePassword"
+                            class="eye-btn"
+                            aria-label="Hiện / ẩn mật khẩu">
+                        <span id="iconEyeWrap">
+                            <i data-lucide="eye" style="width:16px;height:16px;"></i>
+                        </span>
+                        <span id="iconEyeOffWrap" class="hidden">
+                            <i data-lucide="eye-off" style="width:16px;height:16px;"></i>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Remember me + Forgot password -->
+            <div class="flex items-center justify-between gap-2">
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                    <input type="checkbox"
+                           class="w-4 h-4 rounded cursor-pointer"
+                           style="accent-color:#DF6B33;">
+                    <span class="text-sm" style="color:#9CA3AF;">Ghi nhớ đăng nhập</span>
+                </label>
+                <a href="#"
+                   class="text-sm font-medium hover:underline transition-colors duration-200 shrink-0"
+                   style="color:#DF6B33;">Quên mật khẩu?</a>
+            </div>
+
+            <!-- CTA -->
+            <button type="submit" class="cta-btn mt-1">Đăng nhập</button>
+
+        </form>
+
+        <!-- Divider -->
+        <div class="relative flex items-center my-6">
+            <div class="flex-grow h-px" style="background-color:#374151;"></div>
+            <span class="divider-text">Hoặc đăng nhập bằng</span>
+            <div class="flex-grow h-px" style="background-color:#374151;"></div>
+        </div>
+
+        <!-- Social Buttons -->
+        <div class="space-y-3">
+
+            <!-- Google -->
+            <button type="button" class="social-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                Google
+            </button>
+
+            <!-- GitHub -->
+            <button type="button" class="social-btn">
+                <i data-lucide="github" style="width:18px;height:18px;"></i>
+                GitHub
+            </button>
+
+            <!-- Facebook -->
+            <button type="button" class="social-btn">
+                <i data-lucide="facebook" style="width:18px;height:18px;color:#1877F2;"></i>
+                Facebook
+            </button>
+
+        </div>
+
+        <!-- Register link -->
+        <p class="text-center text-sm mt-6" style="color:#9CA3AF;">
+            Chưa có tài khoản?
+            <a href="register.html"
+               class="font-medium hover:underline transition-colors duration-200"
+               style="color:#DF6B33;">Đăng ký ngay</a>
+        </p>
+
+    </div><!-- /card -->
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script>
+        lucide.createIcons();
+
+        const passwordInput  = document.getElementById('passwordInput');
+        const toggleBtn      = document.getElementById('togglePassword');
+        const iconEyeWrap    = document.getElementById('iconEyeWrap');
+        const iconEyeOffWrap = document.getElementById('iconEyeOffWrap');
+
+        toggleBtn.addEventListener('click', function () {
+            const isHidden = passwordInput.type === 'password';
+            passwordInput.type = isHidden ? 'text' : 'password';
+            iconEyeWrap.classList.toggle('hidden');
+            iconEyeOffWrap.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>
